@@ -56,6 +56,11 @@
   function isFullWidth(name: string) {
     return name.includes('Street') || name.includes('Country') || name.includes('Description')
   }
+
+  function testId(name: string, kind: string) {
+    const kebab = name.replace(/([A-Z])/g, '-$1').toLowerCase()
+    return `shipment-${kebab}-${kind}`
+  }
 </script>
 
 <fieldset
@@ -143,6 +148,7 @@
                 aria-required={rule.required || undefined}
                 aria-invalid={error ? 'true' : undefined}
                 aria-describedby={error ? `${name}-error` : undefined}
+                data-testid={testId(name, 'select')}
               >
                 <option value="">{rule.placeholder || 'Select...'}</option>
                 {#each rule.options ?? [] as option (option.value)}
@@ -166,6 +172,7 @@
                 aria-required={rule.required || undefined}
                 aria-invalid={error ? 'true' : undefined}
                 aria-describedby={error ? `${name}-error` : undefined}
+                data-testid={testId(name, 'input')}
               />
             {:else}
               <input
@@ -181,6 +188,7 @@
                 aria-required={rule.required || undefined}
                 aria-invalid={error ? 'true' : undefined}
                 aria-describedby={error ? `${name}-error` : undefined}
+                data-testid={testId(name, 'input')}
               />
             {/if}
 

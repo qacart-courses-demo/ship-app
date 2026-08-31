@@ -57,6 +57,7 @@
               {disabled}
               onchange={() => onServiceSelect(service)}
               class="mt-1 h-4 w-4 text-primary border-border focus:ring-primary disabled:cursor-not-allowed"
+              data-testid={`shipment-service-${service.id}-radio`}
             />
             <div class="flex-1">
               <div class="flex justify-between items-center mb-1">
