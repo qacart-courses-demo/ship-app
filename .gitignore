@@ -50,3 +50,8 @@ lessons
 # svelte-kit generated output
 .svelte-kit
 /build
+
+# playwright
+/test-results/
+/playwright-report/
+/playwright/.cache/
