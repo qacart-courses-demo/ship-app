@@ -15,9 +15,12 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm run dev',
+    // In CI, the dev server's HMR module graph is prone to a cold-start
+    // "Failed to fetch dynamically imported module" flake on a completely
+    // fresh checkout. A production build + preview has no HMR and is stable.
+    command: process.env.CI ? 'npm run build && npm run preview' : 'npm run dev',
     url: 'http://localhost:3000',
     reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
+    timeout: 180_000,
   },
 })
