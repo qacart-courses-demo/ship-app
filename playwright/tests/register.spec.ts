@@ -18,10 +18,22 @@ test('registers a new user and lands on the shipment composer', async ({ page })
     street: 'King Abdullah Street',
   }
 
-  await registerPage.goto()
-  await registerPage.fillForm(testData)
-  await registerPage.submit()
+  await test.step(
+    'Register a new account',
+    async () => {
+      await registerPage.goto()
+      await registerPage.fillForm(testData)
+      await registerPage.submit()
+    },
+    { box: true }
+  )
 
-  await expect(homePage.heading).toBeVisible()
-  await expect(homePage.heading).toContainText('Create a New Shipment')
+  await test.step(
+    'Verify the shipment composer is shown',
+    async () => {
+      await expect(homePage.heading).toBeVisible()
+      await expect(homePage.heading).toContainText('Create a New Shipment')
+    },
+    { box: true }
+  )
 })

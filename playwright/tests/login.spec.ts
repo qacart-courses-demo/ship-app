@@ -11,10 +11,22 @@ test('signs in with valid credentials and lands on the shipment composer', async
     password: 'Test@1234',
   }
 
-  await loginPage.goto()
-  await loginPage.fillForm(testData)
-  await loginPage.submit()
+  await test.step(
+    'Sign in with valid credentials',
+    async () => {
+      await loginPage.goto()
+      await loginPage.fillForm(testData)
+      await loginPage.submit()
+    },
+    { box: true }
+  )
 
-  await expect(homePage.heading).toBeVisible()
-  await expect(homePage.heading).toContainText('Create a New Shipment')
+  await test.step(
+    'Verify the shipment composer is shown',
+    async () => {
+      await expect(homePage.heading).toBeVisible()
+      await expect(homePage.heading).toContainText('Create a New Shipment')
+    },
+    { box: true }
+  )
 })
