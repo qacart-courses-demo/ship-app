@@ -81,7 +81,7 @@
 
     <div class="flex items-center gap-4">
       {#if isDraft}
-        <span class="chip">
+        <span class="chip" data-testid="shipment-detail-status-chip">
           Draft
         </span>
         <a
@@ -95,12 +95,14 @@
           onclick={finalize}
           disabled={working}
           class="btn btn-primary text-sm"
+          data-testid="shipment-detail-finalize-button"
         >
           {working ? 'Finalizing...' : 'Finalize Shipment'}
         </button>
       {:else}
         <span
           class="chip border-premium text-premium"
+          data-testid="shipment-detail-status-chip"
         >
           Finalized
         </span>
