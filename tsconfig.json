@@ -22,8 +22,6 @@
     "playwright.config.ts",
     "src/**/*.js",
     "src/**/*.ts",
-    "src/**/*.svelte",
-    "playwright/**/*.js",
-    "playwright/**/*.ts"
+    "src/**/*.svelte"
   ]
 }
