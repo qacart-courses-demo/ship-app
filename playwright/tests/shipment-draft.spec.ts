@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { LoginPage, type LoginFormData } from '../pages/LoginPage'
+import { AuthClient, type LoginCredentials } from '../clients/AuthClient'
 import {
   ShipmentFormPage,
   type ShipmentReceiverData,
@@ -8,11 +8,10 @@ import {
 import { ShipmentsPage } from '../pages/ShipmentsPage'
 
 test('creates a domestic shipment from Jordan to Jordan and saves it as a draft', async ({ page }) => {
-  const loginPage = new LoginPage(page)
   const shipmentFormPage = new ShipmentFormPage(page)
   const shipmentsPage = new ShipmentsPage(page)
 
-  const loginData: LoginFormData = {
+  const credentials: LoginCredentials = {
     email: 'jor@qacart.com',
     password: 'Test@1234',
   }
@@ -32,17 +31,48 @@ test('creates a domestic shipment from Jordan to Jordan and saves it as a draft'
     height: '10',
   }
 
-  await loginPage.goto()
-  await loginPage.fillForm(loginData)
-  await loginPage.submit()
+  await test.step(
+    'Log in via API',
+    async () => {
+      const loginResponse = await AuthClient.login(page, credentials)
+      expect(loginResponse.ok()).toBeTruthy()
+    },
+    { box: true }
+  )
 
-  await expect(page).toHaveURL('/')
-  await shipmentFormPage.fillReceiver(receiverData)
-  await shipmentFormPage.fillPackage(packageData)
-  await shipmentFormPage.selectService('domestic_standard')
-  await shipmentFormPage.saveAsDraft()
+  await test.step(
+    'Fill in receiver and package details',
+    async () => {
+      await shipmentFormPage.goto()
+      await shipmentFormPage.fillReceiver(receiverData)
+      await shipmentFormPage.fillPackage(packageData)
+    },
+    { box: true }
+  )
 
-  await expect(page).toHaveURL(/\/shipments\?success=true/)
-  await expect(shipmentsPage.successBanner).toBeVisible()
-  await expect(shipmentsPage.successBanner).toContainText('Shipment saved successfully!')
+  await test.step(
+    'Select a domestic service',
+    async () => {
+      await shipmentFormPage.selectService('domestic_standard')
+    },
+    { box: true }
+  )
+
+  await test.step(
+    'Save the shipment as a draft',
+    async () => {
+      await shipmentFormPage.saveAsDraft()
+    },
+    { box: true }
+  )
+
+  await test.step(
+    'Verify the draft was saved',
+    async () => {
+      await expect(page).toHaveURL(/\/shipments\?success=true/)
+      await expect(shipmentsPage.successBanner).toBeVisible()
+      await expect(shipmentsPage.successBanner).toContainText('Shipment saved successfully!')
+    },
+    { box: true }
+  )
 })
