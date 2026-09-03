@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DATABASE_URL: ${{ vars.DATABASE_URL }}
-      JWT_SECRET: ${{ vars.JWT_SECRET }}
+      JWT_SECRET: ${{ secrets.JWT_SECRET }}
     steps:
       # --- Checkout & boot the app ---
       - name: Checkout ship app
@@ -42,7 +42,7 @@ jobs:
         with:
           repository: qacart-courses-demo/ship-app-selenium
           path: selenium-tests
-          token: ${{ secrets.SELENIUM_REPO_TOKEN || secrets.GITHUB_TOKEN }}
+          ssh-key: ${{ secrets.SELENIUM_REPO_SSH_KEY }}
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
