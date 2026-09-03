@@ -131,6 +131,7 @@
       onclick={() => state.submit(true)}
       disabled={state.loading}
       class="btn"
+      data-testid="shipment-save-draft-button"
     >
       <Save class="w-4 h-4" aria-hidden="true" />
       {state.loading ? t('form.saving') : t('form.saveDraft')}

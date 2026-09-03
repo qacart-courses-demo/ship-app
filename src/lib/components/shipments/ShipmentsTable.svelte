@@ -140,6 +140,7 @@
                 aria-haspopup="menu"
                 aria-expanded={openMenuId === shipment.id}
                 class="text-muted-foreground hover:text-primary p-1 rounded hover:bg-ever-surface"
+                data-testid="shipments-row-{shipment.id}-actions-button"
               >
                 <MoreVertical class="w-5 h-5" aria-hidden="true" />
               </button>
@@ -155,6 +156,7 @@
                     role="menuitem"
                     href="/shipments/{shipment.id}"
                     class="flex items-center gap-3 px-4 py-2.5 text-sm text-muted-foreground hover:bg-primary/20 hover:text-primary transition-colors"
+                    data-testid="shipments-row-{shipment.id}-view-link"
                   >
                     <Eye class="w-4 h-4" aria-hidden="true" />
                     View

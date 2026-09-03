@@ -1,0 +1,65 @@
+name: Selenium Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  selenium:
+    name: Selenium E2E
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ${{ vars.DATABASE_URL }}
+      JWT_SECRET: ${{ secrets.JWT_SECRET }}
+    steps:
+      # --- Checkout & boot the app ---
+      - name: Checkout ship app
+        uses: actions/checkout@v4
+
+      - name: Set up app
+        uses: ./.github/actions/setup-app
+
+      - name: Build the app
+        run: npm run build
+
+      - name: Start the app
+        run: npm run preview &
+
+      - name: Wait for the app to be ready
+        run: |
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:3000 && exit 0
+            sleep 5
+          done
+          echo "App did not become ready in time" && exit 1
+
+      # --- Checkout & run the Selenium suite ---
+      - name: Checkout ship-app-selenium
+        uses: actions/checkout@v4
+        with:
+          repository: qacart-courses-demo/ship-app-selenium
+          path: selenium-tests
+          token: ${{ secrets.SELENIUM_REPO_TOKEN }}
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+          cache-dependency-path: selenium-tests/pom.xml
+
+      - name: Run Selenium tests
+        working-directory: selenium-tests
+        run: mvn test -Dbase.url=http://localhost:3000 -Dheadless=true
+
+      - name: Upload Allure results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results
+          path: selenium-tests/target/allure-results/
+          retention-days: 14

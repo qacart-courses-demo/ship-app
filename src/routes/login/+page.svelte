@@ -80,6 +80,7 @@
             bind:value={email}
             placeholder={t('placeholders.enterEmail')}
             class="field mt-3"
+            data-testid="login-email-input"
           />
         </div>
 
@@ -96,6 +97,7 @@
             bind:value={password}
             placeholder={t('placeholders.enterPassword')}
             class="field mt-3"
+            data-testid="login-password-input"
           />
         </div>
       </div>
@@ -104,6 +106,7 @@
         type="submit"
         disabled={loading}
         class="btn btn-primary w-full"
+        data-testid="login-submit-button"
       >
         {loading ? t('common.loading') : t('auth.login')}
       </button>

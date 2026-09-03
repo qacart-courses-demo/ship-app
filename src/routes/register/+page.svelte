@@ -91,6 +91,7 @@
               required
               bind:value={form.email}
               class="field"
+              data-testid="register-email-input"
             />
           </div>
           <div>
@@ -104,6 +105,7 @@
               required
               bind:value={form.password}
               class="field"
+              data-testid="register-password-input"
             />
           </div>
           <div>
@@ -121,6 +123,7 @@
               bind:value={form.confirmPassword}
               placeholder="Re-enter your password"
               class="field"
+              data-testid="register-confirm-password-input"
             />
           </div>
         </div>
@@ -143,6 +146,7 @@
               required
               bind:value={form.fullName}
               class="field"
+              data-testid="register-full-name-input"
             />
           </div>
           <div>
@@ -156,6 +160,7 @@
               required
               bind:value={form.phone}
               class="field"
+              data-testid="register-phone-input"
             />
           </div>
           <div class="md:col-span-2">
@@ -167,6 +172,7 @@
               required
               bind:value={form.country}
               class="field"
+              data-testid="register-country-select"
             >
               <option value="">{t('placeholders.selectCountry')}</option>
               {#each countriesData.countries as country (country.code)}
@@ -184,6 +190,7 @@
               required
               bind:value={form.city}
               class="field"
+              data-testid="register-city-input"
             />
           </div>
           <div>
@@ -197,6 +204,7 @@
               required
               bind:value={form.postalCode}
               class="field"
+              data-testid="register-postal-code-input"
             />
           </div>
           <div class="md:col-span-2">
@@ -210,6 +218,7 @@
               required
               bind:value={form.street}
               class="field"
+              data-testid="register-street-input"
             />
           </div>
         </div>
@@ -219,6 +228,7 @@
         type="submit"
         disabled={loading}
         class="btn btn-primary w-full"
+        data-testid="register-submit-button"
       >
         {loading ? t('common.loading') : t('auth.register')}
       </button>

@@ -1,0 +1,19 @@
+name: Set up ship app
+description: Install dependencies and seed the database for ship app (assumes the repo is already checked out)
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
+        cache: npm
+
+    - name: Install dependencies
+      run: npm ci
+      shell: bash
+
+    - name: Set up the database
+      run: npm run setup
+      shell: bash
